@@ -81,12 +81,29 @@ export function SizeStep({
           <Info aria-hidden="true" />
           <div>
             <AlertTitle>Which numbers do I use?</AlertTitle>
+            <AlertDescription className="space-y-3">
+              <p>
+                Use the number marked <strong>US</strong> for the US size.
+              </p>
+              <p>
+                Use the number marked <strong>EU</strong>, <strong>EUR</strong>,{" "}
+                <strong>EURO</strong>, or <strong>FR</strong> (meaning France)
+                for the European size.
+              </p>
+              <p>
+                <strong>Ignore UK, JA, and CM</strong> numbers.
+              </p>
+            </AlertDescription>
+          </div>
+        </Alert>
+
+        <Alert>
+          <Info aria-hidden="true" />
+          <div>
+            <AlertTitle>Letters next to a size</AlertTitle>
             <AlertDescription>
-              Use the numbers marked <strong>US</strong> and <strong>EU</strong>{" "}
-              (also written <strong>EUR</strong> or <strong>FR</strong>).{" "}
-              <strong>Ignore JA, UK, and CM</strong> — never enter those numbers
-              here. Also <strong>ignore any letters next to a size</strong> —
-              like M, W, narrow, or wide — and enter only the number.
+              Ignore any letters next to a size — like <strong>M</strong>,{" "}
+              <strong>W</strong>, narrow, or wide — and enter only the number.
             </AlertDescription>
           </div>
         </Alert>
@@ -150,7 +167,9 @@ export function SizeStep({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="eu-size">European size (EU / EUR / FR)</Label>
+            <Label htmlFor="eu-size">
+              European size (EU / EUR / EURO / FR)
+            </Label>
             <Input
               id="eu-size"
               className="cursor-text border-2 bg-muted/40"
