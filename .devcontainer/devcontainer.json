@@ -1,0 +1,47 @@
+{
+  "name": "Stephen Broughton Portfolio Site",
+
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "lts",
+      "npm": "latest",
+      "pnpm": "latest"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode"
+    }
+  },
+
+  "runArgs": ["--init", "--shm-size=1gb", "--memory=32g"],
+
+  "mounts": ["source=restaurant-aggregator-ollama-models,target=/home/vscode/.ollama/models,type=volume"],
+
+  "forwardPorts": [6080, 5901],
+
+  "portsAttributes": {
+    "6080": {
+      "label": "Container Desktop (Chrome)",
+      "onAutoForward": "silent"
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "remoteUser": "vscode",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "donjayamanne.git-extension-pack"
+      ]
+    }
+  }
+}
