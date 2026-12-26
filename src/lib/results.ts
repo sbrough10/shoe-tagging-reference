@@ -38,7 +38,7 @@ export function expertForMismatchedSizes(us: number, eu: number): Result {
     kind: "box",
     box: "expert",
     title: "Expert box",
-    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} don't match a single category on the size chart — they may fall between categories or outside its range. An expert will sort this one out.`,
+    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} don't clearly fall into a single category — the US size may be equidistant from the male and female sizes for that EU size, or that EU size isn't on the chart. An expert will sort this one out.`,
   };
 }
 
@@ -48,6 +48,6 @@ export function categoryResult(category: ShoeCategory, us: number, eu: number): 
     category,
     us,
     eu,
-    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} match the ${CATEGORY_LABELS[category]} category on the size chart. Write it on this shoe's tag exactly as shown below.`,
+    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} fall closest to the ${CATEGORY_LABELS[category]} category on the size chart. Write it on this shoe's tag exactly as shown below.`,
   };
 }

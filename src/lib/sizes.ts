@@ -59,30 +59,71 @@ export function roundToHalf(value: number): number {
   return Math.round(value * 2) / 2;
 }
 
+const EPSILON = 1e-9;
+
+/** Distance from `us` to the closest size in `sizes` (a size or a contiguous range). */
+function distanceToSizes(us: number, sizes: number[]): number {
+  return Math.min(...sizes.map((size) => Math.abs(us - size)));
+}
+
 /**
  * Correlate the US and EU sizes against the spec tables.
- * Only an exact US+EU pair match is unambiguous; anything else
- * (between rows, conflicting, or outside the tables) is "expert".
+ *
+ * The EU size selects the row. Within that row, the US size goes to
+ * whichever side — male size, or female size/range — it is numerically
+ * closer to, whether it falls between those sizes or above/below them
+ * (e.g. EU 39 lists male US 7 and female US 8.5, so US 9 is female).
+ * Only an equidistant US size, or an EU size that is not in the tables
+ * at all, goes to "expert". Rows listing a single US size (preschool,
+ * and the largest male-only sizes) have no male/female choice to make,
+ * so they still require an exact match.
  */
 export function classifySizes(us: number, eu: number): Classification {
-  const matches = new Set<ShoeCategory>();
-
-  for (const row of SIZED_ROWS) {
-    if (!row.eu.includes(eu)) continue;
-    if (row.maleCategory && row.maleUs === us) {
-      matches.add(row.maleCategory === "Adult" ? "M" : "B");
-    }
-    if (row.femaleCategory && row.femaleUs.includes(us)) {
-      matches.add(row.femaleCategory === "Adult" ? "F" : "G");
-    }
-  }
-  for (const row of PRESCHOOL_ROWS) {
-    if (row.eu.includes(eu) && row.us === us) matches.add("P");
+  interface Candidate {
+    category: ShoeCategory;
+    distance: number;
   }
 
-  return matches.size === 1
-    ? { kind: "category", category: [...matches][0] }
-    : { kind: "expert" };
+  const row = SIZED_ROWS.find((candidate) => candidate.eu.includes(eu));
+  if (row) {
+    const candidates: Candidate[] = [];
+
+    if (row.maleCategory && row.maleUs !== undefined) {
+      candidates.push({
+        category: row.maleCategory === "Adult" ? "M" : "B",
+        distance: Math.abs(us - row.maleUs),
+      });
+    }
+    if (row.femaleCategory && row.femaleUs.length > 0) {
+      candidates.push({
+        category: row.femaleCategory === "Adult" ? "F" : "G",
+        distance: distanceToSizes(us, row.femaleUs),
+      });
+    }
+
+    if (candidates.length === 0) return { kind: "expert" };
+    // Single listed size (largest male-only rows): nothing to choose between.
+    if (candidates.length === 1) {
+      return candidates[0].distance <= EPSILON
+        ? { kind: "category", category: candidates[0].category }
+        : { kind: "expert" };
+    }
+
+    candidates.sort((a, b) => a.distance - b.distance);
+    const [nearest, next] = candidates;
+    // Squarely between the male and female sizes: no clear winner.
+    if (next && Math.abs(nearest.distance - next.distance) <= EPSILON) {
+      return { kind: "expert" };
+    }
+    return { kind: "category", category: nearest.category };
+  }
+
+  const preschool = PRESCHOOL_ROWS.find((candidate) => candidate.eu.includes(eu));
+  if (preschool && Math.abs(us - preschool.us) <= EPSILON) {
+    return { kind: "category", category: "P" };
+  }
+
+  return { kind: "expert" };
 }
 
 /** Format a normalized size for display: 9 -> "9", 9.5 -> "9.5". */

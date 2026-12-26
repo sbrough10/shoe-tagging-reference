@@ -189,14 +189,14 @@ export const SIZED_ROWS: SizedRow[] = [
     eu: [33.5],
     maleUs: 1.5,
     maleCategory: "Boys",
-    femaleUs: [3, 2.5, 2],
+    femaleUs: [3, 2.5],
     femaleCategory: "Girls",
   },
   {
     eu: [33],
     maleUs: 1,
     maleCategory: "Boys",
-    femaleUs: [1.5, 1, 0.5],
+    femaleUs: [1.5, 2],
     femaleCategory: "Girls",
   },
 ];
