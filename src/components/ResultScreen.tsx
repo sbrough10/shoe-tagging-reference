@@ -1,5 +1,6 @@
 import { ArrowLeft, CheckCircle2, TriangleAlert } from "lucide-react";
 
+import { ShoeTag } from "@/components/ShoeTag";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CATEGORY_LABELS } from "@/lib/sizes";
@@ -46,6 +47,22 @@ export function ResultScreen({ result, backLabel, onBack }: ResultScreenProps) {
         </CardHeader>
         <CardContent>
           <p className="text-lg leading-relaxed">{result.detail}</p>
+          {result.kind === "category" && (
+            <div className="mt-5 flex flex-col items-center gap-2">
+              <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                Example tag
+              </p>
+              <ShoeTag
+                category={result.category}
+                usSize={result.us}
+                euSize={result.eu}
+                className="h-48 w-auto"
+              />
+              <p className="text-sm text-muted-foreground">
+                Category on top, then US size, then EU size.
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
 

@@ -46,6 +46,8 @@ export function categoryResult(category: ShoeCategory, us: number, eu: number): 
   return {
     kind: "category",
     category,
-    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} match the ${CATEGORY_LABELS[category]} category on the size chart. Write "${category}" on this shoe's tag.`,
+    us,
+    eu,
+    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} match the ${CATEGORY_LABELS[category]} category on the size chart. Write it on this shoe's tag exactly as shown below.`,
   };
 }
