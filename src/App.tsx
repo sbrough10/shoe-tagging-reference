@@ -11,8 +11,8 @@ import {
   categoryResult,
   expertForCondition,
   expertForMismatchedSizes,
-  exportForMissingSize,
-  exportForMissingTag,
+  expertForMissingSize,
+  expertForMissingTag,
 } from "@/lib/results";
 import { cn } from "@/lib/utils";
 import type { ConditionAnswer, Result, Stage } from "@/types";
@@ -78,7 +78,7 @@ export default function App() {
   function handleConfirmMissing() {
     if (!singleSize) return;
     const { enteredLabel, missingLabel } = describeSingleSize(singleSize);
-    showResult(exportForMissingSize(enteredLabel, missingLabel), "size");
+    showResult(expertForMissingSize(enteredLabel, missingLabel), "size");
   }
 
   function handleRestart() {
@@ -94,6 +94,23 @@ export default function App() {
   const currentStep = stepIndex(stage);
   const single = singleSize ? describeSingleSize(singleSize) : null;
 
+  // Steps the user has already reached can be tapped to go back to them.
+  const clickableSteps: number[] =
+    stage === "condition"
+      ? []
+      : stage === "size"
+        ? [0]
+        : stage === "confirmMissing"
+          ? [0, 1]
+          : resultReturnStage === "condition"
+            ? [0]
+            : [0, 1];
+
+  function goToStep(index: number) {
+    if (index === 0) setStage("condition");
+    else if (index === 1) setStage("size");
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pb-6 pt-5 sm:pt-10">
       <header className="mb-5 text-center">
@@ -101,7 +118,7 @@ export default function App() {
           <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <Footprints aria-hidden="true" className="size-6" />
           </span>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Shoe Sorting Helper</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Shoe tagging helper</h1>
         </div>
         <p className="text-base text-muted-foreground">
           Answer two quick checks to tag this shoe correctly.
@@ -112,8 +129,9 @@ export default function App() {
         {STEP_LABELS.map((label, index) => {
           const state =
             index < currentStep ? "done" : index === currentStep ? "current" : "todo";
-          return (
-            <li key={label} className="flex items-center gap-2" aria-current={state === "current" ? "step" : undefined}>
+          const clickable = clickableSteps.includes(index);
+          const content = (
+            <>
               <span
                 aria-hidden="true"
                 className={cn(
@@ -129,10 +147,28 @@ export default function App() {
                 className={cn(
                   "text-sm font-semibold",
                   state === "todo" ? "text-muted-foreground" : "text-foreground",
+                  clickable && "underline decoration-dotted underline-offset-4",
                 )}
               >
                 {label}
               </span>
+            </>
+          );
+          return (
+            <li key={label} className="flex items-center" aria-current={state === "current" ? "step" : undefined}>
+              {clickable ? (
+                <button
+                  type="button"
+                  onClick={() => goToStep(index)}
+                  aria-label={`Go back to step ${index + 1}: ${label}`}
+                  title={`Go back to step ${index + 1}: ${label}`}
+                  className="-m-1 flex cursor-pointer items-center gap-2 rounded-full p-1 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {content}
+                </button>
+              ) : (
+                <span className="flex items-center gap-2">{content}</span>
+              )}
             </li>
           );
         })}
@@ -150,7 +186,7 @@ export default function App() {
             onUsChange={setUsInput}
             onEuChange={setEuInput}
             onBack={() => setStage("condition")}
-            onUnreadable={() => showResult(exportForMissingTag(), "size")}
+            onUnreadable={() => showResult(expertForMissingTag(), "size")}
             onSingleSize={handleSingleSize}
             onBothSizes={handleBothSizes}
           />

@@ -1,5 +1,5 @@
 import type { ShoeCategory } from "./sizes";
-import { formatSize } from "./sizes";
+import { CATEGORY_LABELS, formatSize } from "./sizes";
 import type { ConditionAnswer, Result } from "@/types";
 
 export function expertForCondition(answer: Exclude<ConditionAnswer, "no">): Result {
@@ -14,22 +14,22 @@ export function expertForCondition(answer: Exclude<ConditionAnswer, "no">): Resu
   };
 }
 
-export function exportForMissingTag(): Result {
+export function expertForMissingTag(): Result {
   return {
     kind: "box",
-    box: "export",
-    title: "Export box",
+    box: "expert",
+    title: "Expert box",
     detail:
-      "The size tag is unreadable or missing, so we can't tell which category this shoe belongs to. Put the shoe in the export box.",
+      "The size tag is unreadable or missing, so we can't tell which category this shoe belongs to. Put the shoe in the expert box.",
   };
 }
 
-export function exportForMissingSize(enteredLabel: string, missingLabel: string): Result {
+export function expertForMissingSize(enteredLabel: string, missingLabel: string): Result {
   return {
     kind: "box",
-    box: "export",
-    title: "Export box",
-    detail: `You found the ${enteredLabel}, but the ${missingLabel.toLowerCase()} is missing or unreadable. We need both sizes to tag this shoe, so put it in the export box.`,
+    box: "expert",
+    title: "Expert box",
+    detail: `You found the ${enteredLabel}, but the ${missingLabel.toLowerCase()} is missing or unreadable. We need both sizes to tag this shoe, so put it in the expert box.`,
   };
 }
 
@@ -46,6 +46,6 @@ export function categoryResult(category: ShoeCategory, us: number, eu: number): 
   return {
     kind: "category",
     category,
-    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} match the ${category} category on the size chart. Write "${category}" on this shoe's tag.`,
+    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} match the ${CATEGORY_LABELS[category]} category on the size chart. Write "${category}" on this shoe's tag.`,
   };
 }

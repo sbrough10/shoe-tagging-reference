@@ -1,7 +1,8 @@
-import { ArrowLeft, CheckCircle2, Package, TriangleAlert } from "lucide-react";
+import { ArrowLeft, CheckCircle2, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CATEGORY_LABELS } from "@/lib/sizes";
 import { cn } from "@/lib/utils";
 import type { Result } from "@/types";
 
@@ -13,11 +14,9 @@ interface ResultScreenProps {
 
 export function ResultScreen({ result, backLabel, onBack }: ResultScreenProps) {
   const styles =
-    result.kind === "box" && result.box === "expert"
+    result.kind === "box"
       ? { card: "border-amber-600 bg-amber-50", icon: TriangleAlert, iconClass: "text-amber-700" }
-      : result.kind === "box"
-        ? { card: "border-sky-700 bg-sky-50", icon: Package, iconClass: "text-sky-700" }
-        : { card: "border-primary bg-primary/5", icon: CheckCircle2, iconClass: "text-primary" };
+      : { card: "border-primary bg-primary/5", icon: CheckCircle2, iconClass: "text-primary" };
   const Icon = styles.icon;
 
   return (
@@ -34,7 +33,13 @@ export function ResultScreen({ result, backLabel, onBack }: ResultScreenProps) {
             ) : (
               <>
                 Tag this shoe as
-                <span className="block text-4xl uppercase">{result.category}</span>
+                <span className="block text-5xl">
+                  {result.category}
+                  <span className="align-middle text-2xl font-semibold">
+                    {" "}
+                    — {CATEGORY_LABELS[result.category]}
+                  </span>
+                </span>
               </>
             )}
           </CardTitle>

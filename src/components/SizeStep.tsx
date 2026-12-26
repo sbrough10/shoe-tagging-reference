@@ -45,8 +45,12 @@ export function SizeStep({
     const eu = euText ? parseSizeInput(euText) : null;
 
     setFormError(null);
-    setUsError(usText && us === null ? "Enter a size like 9.5 or 9 1/2." : null);
-    setEuError(euText && eu === null ? "Enter a size like 42.5 or 42 1/2." : null);
+    setUsError(
+      usText && us === null ? "Enter a size like 9.5 or 9 1/2." : null,
+    );
+    setEuError(
+      euText && eu === null ? "Enter a size like 42.5 or 42 1/2." : null,
+    );
 
     if (!usText && !euText) {
       setFormError(
@@ -67,8 +71,9 @@ export function SizeStep({
           <h2>Step 2: Read the size tag</h2>
         </CardTitle>
         <p className="text-base text-muted-foreground">
-          Look for the size label <strong className="text-foreground">inside the shoe</strong>{" "}
-          (usually on the tongue or under the insole).
+          Look for the size label{" "}
+          <strong className="text-foreground">inside the shoe</strong> (usually
+          on the tongue or under the insole).
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -77,9 +82,11 @@ export function SizeStep({
           <div>
             <AlertTitle>Which numbers do I use?</AlertTitle>
             <AlertDescription>
-              Use the numbers marked <strong>US</strong> and <strong>EU</strong> (also written{" "}
-              <strong>EUR</strong> or <strong>FR</strong>).{" "}
-              <strong>Ignore JA, UK, and CM</strong> — never enter those numbers here.
+              Use the numbers marked <strong>US</strong> and <strong>EU</strong>{" "}
+              (also written <strong>EUR</strong> or <strong>FR</strong>).{" "}
+              <strong>Ignore JA, UK, and CM</strong> — never enter those numbers
+              here. Also <strong>ignore any letters next to a size</strong> —
+              like M, W, narrow, or wide — and enter only the number.
             </AlertDescription>
           </div>
         </Alert>
@@ -97,16 +104,26 @@ export function SizeStep({
           <p className="text-muted-foreground line-through">
             <span>UK 9 · JP 27½ · CM 27½ — ignore these</span>
           </p>
+          <p className="text-muted-foreground">
+            <span>
+              US 9½ <strong>M</strong> · EU 42½ <strong>W</strong> — ignore the
+              M and W letters
+            </span>
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <p className="text-base font-medium">
+            Tap a box below, then type the number from the tag
+          </p>
           <div className="space-y-1.5">
             <Label htmlFor="us-size">US size</Label>
             <Input
               id="us-size"
+              className="cursor-text border-2 bg-muted/40"
               inputMode="decimal"
               autoComplete="off"
-              placeholder="e.g. 9.5"
+              placeholder="Tap &amp; type: 9.5"
               value={usInput}
               aria-invalid={usError !== null}
               aria-describedby={usError ? "us-size-error" : "us-size-hint"}
@@ -117,12 +134,18 @@ export function SizeStep({
               }}
             />
             {usError ? (
-              <p id="us-size-error" role="alert" className="text-base font-medium text-destructive">
+              <p
+                id="us-size-error"
+                role="alert"
+                className="text-base font-medium text-destructive"
+              >
                 {usError}
               </p>
             ) : (
               <p id="us-size-hint" className="text-sm text-muted-foreground">
-                Fractions are OK — type 9 1/2 for nine and a half.
+                It's OK to type <strong>9.5</strong> or <strong>9 1/2</strong> —
+                both mean nine and a half. Letters after the number (M, W,
+                narrow, wide) can be left out.
               </p>
             )}
           </div>
@@ -131,9 +154,10 @@ export function SizeStep({
             <Label htmlFor="eu-size">European size (EU / EUR / FR)</Label>
             <Input
               id="eu-size"
+              className="cursor-text border-2 bg-muted/40"
               inputMode="decimal"
               autoComplete="off"
-              placeholder="e.g. 42.5"
+              placeholder="Tap &amp; type: 42.5"
               value={euInput}
               aria-invalid={euError !== null}
               aria-describedby={euError ? "eu-size-error" : "eu-size-hint"}
@@ -144,12 +168,18 @@ export function SizeStep({
               }}
             />
             {euError ? (
-              <p id="eu-size-error" role="alert" className="text-base font-medium text-destructive">
+              <p
+                id="eu-size-error"
+                role="alert"
+                className="text-base font-medium text-destructive"
+              >
                 {euError}
               </p>
             ) : (
               <p id="eu-size-hint" className="text-sm text-muted-foreground">
-                The number next to EU, EUR, or FR on the tag.
+                Type the number next to EU, EUR, or FR. It's OK to type{" "}
+                <strong>42.5</strong> or <strong>42 1/2</strong> — both mean
+                forty-two and a half.
               </p>
             )}
           </div>
@@ -179,7 +209,13 @@ export function SizeStep({
           Unreadable or missing tag
         </Button>
 
-        <Button type="button" variant="ghost" size="lg" className="w-full" onClick={onBack}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="lg"
+          className="w-full"
+          onClick={onBack}
+        >
           <ArrowLeft aria-hidden="true" />
           Back to condition check
         </Button>
@@ -188,7 +224,10 @@ export function SizeStep({
   );
 }
 
-export function describeSingleSize(size: SingleSize): { enteredLabel: string; missingLabel: string } {
+export function describeSingleSize(size: SingleSize): {
+  enteredLabel: string;
+  missingLabel: string;
+} {
   return size.which === "us"
     ? {
         enteredLabel: `US size ${formatSize(size.value)}`,
