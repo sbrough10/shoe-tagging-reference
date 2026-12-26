@@ -1,6 +1,6 @@
 import type { ShoeCategory } from "@/lib/sizes";
 
-export type ConditionAnswer = "yes" | "no" | "unsure";
+export type ConditionAnswer = "zero-defects" | "defects-visible" | "unsure";
 
 export type Stage = "condition" | "size" | "confirmMissing" | "result";
 

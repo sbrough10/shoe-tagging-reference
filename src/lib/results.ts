@@ -2,13 +2,13 @@ import type { ShoeCategory } from "./sizes";
 import { CATEGORY_LABELS, formatSize } from "./sizes";
 import type { ConditionAnswer, Result } from "@/types";
 
-export function expertForCondition(answer: Exclude<ConditionAnswer, "no">): Result {
+export function expertForCondition(answer: Exclude<ConditionAnswer, "zero-defects">): Result {
   return {
     kind: "box",
     box: "expert",
     title: "Expert box",
     detail:
-      answer === "yes"
+      answer === "defects-visible"
         ? "This shoe has a problem from Step 1 (missing or damaged laces, holes or rips, badly worn soles, or heavy staining). It needs an expert's eye — don't tag it yourself."
         : "You're not sure this shoe is in good enough condition. That's OK — an expert will check it. Don't tag it yourself.",
   };

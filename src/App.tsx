@@ -52,7 +52,7 @@ export default function App() {
 
   function handleCondition(answer: ConditionAnswer) {
     setCondition(answer);
-    if (answer === "no") {
+    if (answer === "zero-defects") {
       setStage("size");
     } else {
       showResult(expertForCondition(answer), "condition");

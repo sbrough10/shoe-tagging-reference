@@ -123,7 +123,6 @@ export function SizeStep({
               className="cursor-text border-2 bg-muted/40"
               inputMode="decimal"
               autoComplete="off"
-              placeholder="Tap &amp; type: 9.5"
               value={usInput}
               aria-invalid={usError !== null}
               aria-describedby={usError ? "us-size-error" : "us-size-hint"}
@@ -157,7 +156,6 @@ export function SizeStep({
               className="cursor-text border-2 bg-muted/40"
               inputMode="decimal"
               autoComplete="off"
-              placeholder="Tap &amp; type: 42.5"
               value={euInput}
               aria-invalid={euError !== null}
               aria-describedby={euError ? "eu-size-error" : "eu-size-hint"}
