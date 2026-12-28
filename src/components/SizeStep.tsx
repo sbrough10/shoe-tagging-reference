@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatSize, parseSizeInput } from "@/lib/sizes";
+import { formatSize, parseSizeInputDetailed, type ParsedSize } from "@/lib/sizes";
 
 export type SingleSize =
-  | { which: "us"; value: number }
-  | { which: "eu"; value: number };
+  | { which: "us"; value: number; adjustments: string[] }
+  | { which: "eu"; value: number; adjustments: string[] };
 
 interface SizeStepProps {
   usInput: string;
@@ -20,7 +20,7 @@ interface SizeStepProps {
   onBack: () => void;
   onUnreadable: () => void;
   onSingleSize: (size: SingleSize) => void;
-  onBothSizes: (us: number, eu: number) => void;
+  onBothSizes: (us: ParsedSize, eu: ParsedSize) => void;
 }
 
 export function SizeStep({
@@ -41,15 +41,15 @@ export function SizeStep({
     event.preventDefault();
     const usText = usInput.trim();
     const euText = euInput.trim();
-    const us = usText ? parseSizeInput(usText) : null;
-    const eu = euText ? parseSizeInput(euText) : null;
+    const us = usText ? parseSizeInputDetailed(usText) : null;
+    const eu = euText ? parseSizeInputDetailed(euText) : null;
 
     setFormError(null);
     setUsError(
-      usText && us === null ? "Enter a size like 9.5 or 9 1/2." : null,
+      usText && us === null ? "Enter a size like 9.5, 9 1/2, or 9.5M." : null,
     );
     setEuError(
-      euText && eu === null ? "Enter a size like 42.5 or 42 1/2." : null,
+      euText && eu === null ? "Enter a size like 42.5, 42 1/2, or EU 42.5." : null,
     );
 
     if (!usText && !euText) {
@@ -60,8 +60,10 @@ export function SizeStep({
     }
     if ((usText && us === null) || (euText && eu === null)) return;
     if (us !== null && eu !== null) onBothSizes(us, eu);
-    else if (us !== null) onSingleSize({ which: "us", value: us });
-    else if (eu !== null) onSingleSize({ which: "eu", value: eu });
+    else if (us !== null)
+      onSingleSize({ which: "us", value: us.value, adjustments: us.adjustments });
+    else if (eu !== null)
+      onSingleSize({ which: "eu", value: eu.value, adjustments: eu.adjustments });
   }
 
   return (
@@ -102,8 +104,11 @@ export function SizeStep({
           <div>
             <AlertTitle>Letters next to a size</AlertTitle>
             <AlertDescription>
-              Ignore any letters next to a size — like <strong>M</strong>,{" "}
-              <strong>W</strong>, narrow, or wide — and enter only the number.
+              You can type the size exactly as it appears on the tag — letters
+              and words like <strong>US</strong>, <strong>M</strong>,{" "}
+              <strong>W</strong>, narrow, or wide included. We'll strip those
+              out, convert fractions, round the size if needed, and tell you
+              on the result page what we changed.
             </AlertDescription>
           </div>
         </Alert>
@@ -123,8 +128,8 @@ export function SizeStep({
           </p>
           <p className="text-muted-foreground">
             <span>
-              US 9½ <strong>M</strong> · EU 42½ <strong>W</strong> — ignore the
-              M and W letters
+              US 9½ <strong>M</strong> · EU 42½ <strong>W</strong> — you can
+              type it like that; we’ll remove the M and W and use 9.5 and 42.5
             </span>
           </p>
         </div>
@@ -138,7 +143,10 @@ export function SizeStep({
             <Input
               id="us-size"
               className="cursor-text border-2 bg-muted/40"
-              inputMode="decimal"
+              inputMode="text"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
               autoComplete="off"
               value={usInput}
               aria-invalid={usError !== null}
@@ -159,9 +167,10 @@ export function SizeStep({
               </p>
             ) : (
               <p id="us-size-hint" className="text-sm text-muted-foreground">
-                It's OK to type <strong>9.5</strong> or <strong>9 1/2</strong> —
-                both mean nine and a half. Letters after the number (M, W,
-                narrow, wide) can be left out.
+                Type it like on the tag — <strong>9.5</strong>,{" "}
+                <strong>9 1/2</strong>, <strong>US 9.5</strong>, or{" "}
+                <strong>9.5M</strong> all work. We'll strip letters/words,
+                turn fractions into decimals, and round to 9.5 if needed.
               </p>
             )}
           </div>
@@ -173,7 +182,10 @@ export function SizeStep({
             <Input
               id="eu-size"
               className="cursor-text border-2 bg-muted/40"
-              inputMode="decimal"
+              inputMode="text"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
               autoComplete="off"
               value={euInput}
               aria-invalid={euError !== null}
@@ -194,9 +206,10 @@ export function SizeStep({
               </p>
             ) : (
               <p id="eu-size-hint" className="text-sm text-muted-foreground">
-                Type the number next to EU, EUR, or FR. It's OK to type{" "}
-                <strong>42.5</strong> or <strong>42 1/2</strong> — both mean
-                forty-two and a half.
+                Type it like on the tag — <strong>42.5</strong>,{" "}
+                <strong>42 1/2</strong>, or <strong>EU 42.5</strong>. We'll
+                strip letters/words, turn fractions into decimals, and round
+                to 42.5 if needed.
               </p>
             )}
           </div>

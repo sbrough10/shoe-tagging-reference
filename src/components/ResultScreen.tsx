@@ -16,15 +16,26 @@ interface ResultScreenProps {
 export function ResultScreen({ result, backLabel, onBack }: ResultScreenProps) {
   const styles =
     result.kind === "box"
-      ? { card: "border-amber-600 bg-amber-50", icon: TriangleAlert, iconClass: "text-amber-700" }
-      : { card: "border-primary bg-primary/5", icon: CheckCircle2, iconClass: "text-primary" };
+      ? {
+          card: "border-amber-600 bg-amber-50",
+          icon: TriangleAlert,
+          iconClass: "text-amber-700",
+        }
+      : {
+          card: "border-primary bg-primary/5",
+          icon: CheckCircle2,
+          iconClass: "text-primary",
+        };
   const Icon = styles.icon;
 
   return (
     <div aria-live="polite">
       <Card className={cn("border-2 text-center", styles.card)}>
         <CardHeader className="items-center pb-2">
-          <Icon aria-hidden="true" className={cn("size-16", styles.iconClass)} />
+          <Icon
+            aria-hidden="true"
+            className={cn("size-16", styles.iconClass)}
+          />
           <CardTitle className="pt-3 text-3xl">
             {result.kind === "box" ? (
               <>
@@ -49,9 +60,6 @@ export function ResultScreen({ result, backLabel, onBack }: ResultScreenProps) {
           <p className="text-lg leading-relaxed">{result.detail}</p>
           {result.kind === "category" && (
             <div className="mt-5 flex flex-col items-center gap-2">
-              <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Example tag
-              </p>
               <ShoeTag
                 category={result.category}
                 usSize={result.us}
@@ -61,6 +69,18 @@ export function ResultScreen({ result, backLabel, onBack }: ResultScreenProps) {
               <p className="text-sm text-muted-foreground">
                 Category on top, then US size, then EU size.
               </p>
+            </div>
+          )}
+          {result.sizeAdjustments && result.sizeAdjustments.length > 0 && (
+            <div className="mt-4 rounded-lg border bg-background/60 px-4 py-3 text-left">
+              <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                Changes made to your inputs
+              </p>
+              <ul className="mt-1 list-inside list-disc space-y-0.5 text-base">
+                {result.sizeAdjustments.map((adjustment) => (
+                  <li key={adjustment}>{adjustment}</li>
+                ))}
+              </ul>
             </div>
           )}
         </CardContent>

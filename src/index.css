@@ -30,19 +30,19 @@
   --foreground: oklch(0.22 0.02 150);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.02 150);
-  --primary: oklch(0.42 0.12 155);
+  --primary: #019b99;
   --primary-foreground: oklch(0.99 0.01 120);
-  --secondary: oklch(0.94 0.01 150);
+  --secondary: oklch(94.155% 0.00645 197.963);
   --secondary-foreground: oklch(0.3 0.03 150);
   --muted: oklch(0.95 0.008 150);
   --muted-foreground: oklch(0.45 0.02 150);
-  --accent: oklch(0.94 0.02 150);
+  --accent: oklch(94.213% 0.01388 191.821);
   --accent-foreground: oklch(0.3 0.03 150);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.99 0.01 100);
-  --border: oklch(0.87 0.01 150);
-  --input: oklch(0.82 0.01 150);
-  --ring: oklch(0.55 0.12 155);
+  --border: oklch(87.146% 0.00657 197.869);
+  --input: oklch(82.157% 0.00677 186.022);
+  --ring: #019b99;
 }
 
 @layer base {
@@ -51,6 +51,11 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
   }
 }

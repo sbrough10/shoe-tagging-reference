@@ -6,7 +6,7 @@ import { MissingSizeCheck } from "@/components/MissingSizeCheck";
 import { RestartDialog } from "@/components/RestartDialog";
 import { ResultScreen } from "@/components/ResultScreen";
 import { SizeStep, describeSingleSize, type SingleSize } from "@/components/SizeStep";
-import { classifySizes } from "@/lib/sizes";
+import { classifySizes, type ParsedSize } from "@/lib/sizes";
 import {
   categoryResult,
   expertForCondition,
@@ -59,13 +59,17 @@ export default function App() {
     }
   }
 
-  function handleBothSizes(us: number, eu: number) {
+  function handleBothSizes(us: ParsedSize, eu: ParsedSize) {
     setSingleSize(null);
-    const classification = classifySizes(us, eu);
+    const classification = classifySizes(us.value, eu.value);
+    const sizeAdjustments = [
+      ...us.adjustments.map((adjustment) => `US size: ${adjustment}`),
+      ...eu.adjustments.map((adjustment) => `European (EU) size: ${adjustment}`),
+    ];
     showResult(
       classification.kind === "category"
-        ? categoryResult(classification.category, us, eu)
-        : expertForMismatchedSizes(us, eu),
+        ? categoryResult(classification.category, us.value, eu.value, sizeAdjustments)
+        : expertForMismatchedSizes(us.value, eu.value, sizeAdjustments),
       "size",
     );
   }
@@ -78,7 +82,14 @@ export default function App() {
   function handleConfirmMissing() {
     if (!singleSize) return;
     const { enteredLabel, missingLabel } = describeSingleSize(singleSize);
-    showResult(expertForMissingSize(enteredLabel, missingLabel), "size");
+    const label = singleSize.which === "us" ? "US size" : "European (EU) size";
+    const sizeAdjustments = singleSize.adjustments.map(
+      (adjustment) => `${label}: ${adjustment}`,
+    );
+    showResult(
+      expertForMissingSize(enteredLabel, missingLabel, sizeAdjustments),
+      "size",
+    );
   }
 
   function handleRestart() {

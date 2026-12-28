@@ -1,8 +1,10 @@
 import type { ShoeCategory } from "./sizes";
-import { CATEGORY_LABELS, formatSize } from "./sizes";
+import { formatSize } from "./sizes";
 import type { ConditionAnswer, Result } from "@/types";
 
-export function expertForCondition(answer: Exclude<ConditionAnswer, "zero-defects">): Result {
+export function expertForCondition(
+  answer: Exclude<ConditionAnswer, "zero-defects">,
+): Result {
   return {
     kind: "box",
     box: "expert",
@@ -24,30 +26,46 @@ export function expertForMissingTag(): Result {
   };
 }
 
-export function expertForMissingSize(enteredLabel: string, missingLabel: string): Result {
+export function expertForMissingSize(
+  enteredLabel: string,
+  missingLabel: string,
+  sizeAdjustments?: string[],
+): Result {
   return {
     kind: "box",
     box: "expert",
     title: "Expert box",
     detail: `You found the ${enteredLabel}, but the ${missingLabel.toLowerCase()} is missing or unreadable. We need both sizes to tag this shoe, so put it in the expert box.`,
+    sizeAdjustments,
   };
 }
 
-export function expertForMismatchedSizes(us: number, eu: number): Result {
+export function expertForMismatchedSizes(
+  us: number,
+  eu: number,
+  sizeAdjustments?: string[],
+): Result {
   return {
     kind: "box",
     box: "expert",
     title: "Expert box",
     detail: `US ${formatSize(us)} and EU ${formatSize(eu)} don't clearly fall into a single category — the US size may be equidistant from the male and female sizes for that EU size, or that EU size isn't on the chart. An expert will sort this one out.`,
+    sizeAdjustments,
   };
 }
 
-export function categoryResult(category: ShoeCategory, us: number, eu: number): Result {
+export function categoryResult(
+  category: ShoeCategory,
+  us: number,
+  eu: number,
+  sizeAdjustments?: string[],
+): Result {
   return {
     kind: "category",
     category,
     us,
     eu,
-    detail: `US ${formatSize(us)} and EU ${formatSize(eu)} fall closest to the ${CATEGORY_LABELS[category]} category on the size chart. Write it on this shoe's tag exactly as shown below.`,
+    detail: `Write on shoe's tag exactly as shown below.`,
+    sizeAdjustments,
   };
 }
